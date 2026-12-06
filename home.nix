@@ -37,6 +37,7 @@ in
     tree             # Directory tree visualizer
     tmux             # Terminal multiplexer
     gh               # GitHub CLI
+    terraform-mcp-server # Terraform Registry MCP server (public registry tools only)
     nerd-fonts.hack  # Terminal icon glyphs
   ];
 
