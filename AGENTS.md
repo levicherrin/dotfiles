@@ -9,11 +9,16 @@
 ## 2. Operator Collaboration and Autonomy
 - For architectural pivots, destructive operations, or ambiguous design decisions, discuss options and trade-offs before acting.
 - **Subagent Orchestration & Model Policy**:
-  - **Daily Driver**: Default to Gemini 3.8 Flash across all workflows and subagents. Avoid obsolete legacy models (e.g., Gemini Pro 3.1).
   - **Thinking Effort Calibration**:
     - *Low to Medium Effort*: Default for subagents, particularly background tasks, Grafana MCP log/metric triage, documentation lookup, and context isolation.
     - *High Effort*: Permitted only when complex multi-service synthesis, tricky debugging, or substantial architectural refactors explicitly demand deeper reasoning.
-  - **External Model Escalation**: Restrict quota-capped models (e.g., Claude Sonnet) to explicit, high-value escalations where Gemini 3.8 Flash reaches a verifiable reasoning impasse. Never use external models for routine subagents or log parsing.
+  - **External Model Escalation**: Reserve quota-capped models for explicit, high-value escalations where the session's default model reaches a verifiable reasoning impasse, and for audits under the author and auditor rule below. Never use them for routine subagents or log parsing.
+  - **Separate Author and Auditor (foundational)**: Every substantial deliverable (design notes, research briefs, specs, guardrail or policy changes, non-trivial scripts) is audited independently of the session that authored it. An author checking its own work repeats its own blind spots.
+    - Preferred: the author and the auditor come from different AI labs. Use whichever labs the current environment provides; either lab can author, and the other audits.
+    - Minimum, when only one lab is available: the audit runs in a fresh session that never saw the authoring conversation. It gets only the deliverable and the sources the deliverable cites.
+    - The auditor acts as an independent hostile critic. It looks for gaps, unsupported claims, misread sources, untested assumptions, and simpler alternatives.
+    - Audit findings are inputs, not verdicts. The author side checks each finding point by point with the operator before changing anything.
+    - Match the author to the work: mechanical or templated work suits a fast model; judgment and security-critical work suits the deepest available model.
   - **Delegation Scope & Guardrails**:
     - Promote subagents for context preservation (isolating large log or metric dumps), parallel service investigations, and speculative tests in isolated worktrees (`branch` or `share`).
     - Do not spawn subagents for trivial operations that direct native tools can execute immediately.
